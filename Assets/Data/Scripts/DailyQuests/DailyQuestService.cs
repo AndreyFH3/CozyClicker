@@ -113,6 +113,9 @@ namespace DailyQuests
                         continue;
                     }
 
+                    if (GameMonetizePlatform.IsActive && data.ObjectiveType == QuestObjectiveType.WatchAd)
+                        continue;
+
                     var state = _save.GetQuestState(data.Id);
                     long targetValue = GetTargetValue(data, state);
                     long currentValue = Math.Min(targetValue, Math.Max(0, state.CurrentValue));

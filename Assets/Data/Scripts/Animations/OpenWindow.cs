@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Core;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
@@ -58,8 +59,11 @@ public class OpenWindow : MonoBehaviour
 
         HiddenWindows.Remove(this);
         _currentWindow = this;
-        YG2.InterstitialAdvShow();
+        if (!GameMonetizePlatform.IsActive)
+            YG2.InterstitialAdvShow();
         ShowInternal();
+        if (GameMonetizePlatform.IsActive)
+            GameMonetizePlatform.ShowInterstitial();
     }
 
     public void Hide()

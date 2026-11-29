@@ -24,7 +24,7 @@ namespace Purchases
             get
             {
 #if Payments_yg
-                return true;
+                return !GameMonetizePlatform.IsActive;
 #else
                 return false;
 #endif
@@ -59,6 +59,12 @@ namespace Purchases
 
         public void Buy(string paymentId)
         {
+            if (GameMonetizePlatform.IsActive)
+            {
+                PurchaseFailed?.Invoke(paymentId);
+                return;
+            }
+
             if (string.IsNullOrEmpty(paymentId))
             {
                 Debug.LogWarning("Payment id is empty.");
@@ -84,7 +90,8 @@ namespace Purchases
         public void RecoverPurchases()
         {
 #if Payments_yg
-            YG2.ConsumePurchases(true);
+            if (IsAvailable)
+                YG2.ConsumePurchases(true);
 #endif
         }
 

@@ -2,6 +2,7 @@
 {
     using UnityEditor.Build.Reporting;
     using UnityEditor.Build;
+    using UnityEditor;
     using System.IO;
 
     public class ProcessBuild : IPreprocessBuildWithReport, IPostprocessBuildWithReport
@@ -10,6 +11,9 @@
         public int callbackOrder => -1000;
         public void OnPreprocessBuild(BuildReport report)
         {
+            if (UsesGameMonetizeTemplate(report))
+                return;
+
             int.TryParse(BuildLog.ReadProperty("Build number"), out int buildNumInt);
             buildNumInt += 1;
             YG2.infoYG.Basic.buildNumber = buildNumInt;
@@ -28,12 +32,21 @@
 
         public void OnPostprocessBuild(BuildReport report)
         {
+            if (UsesGameMonetizeTemplate(report))
+                return;
+
             ModifyBuild.ModifyIndex();
 
             if (YG2.infoYG.Basic.archivingBuild)
                 ArchivingBuild.Archiving(BuildPath);
 
             BuildLog.WritingLog();
+        }
+
+        private static bool UsesGameMonetizeTemplate(BuildReport report)
+        {
+            return report.summary.platform == BuildTarget.WebGL &&
+                   PlayerSettings.WebGL.template == "PROJECT:GameMonetize";
         }
 
 #if PLATFORM_WEBGL

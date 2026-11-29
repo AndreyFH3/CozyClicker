@@ -16,6 +16,7 @@ namespace Core
 {
     public class SaveYGController : ISaveSystem, IInitializable, ITickable, IDisposable
     {
+        private const string GameMonetizeSaveKey = "CozyClicker.GameMonetize.Save";
         // Wallet/progression/quest changes fire far more often than once a second
         // (every click, every auto-income tick, ...). Writing the full save blob
         // to disk/cloud on each one caused a noticeable hitch, so changes just
@@ -88,7 +89,10 @@ namespace Core
 
         public void Initialize()
         {
-            YG2.onGetSDKData += Load;
+            if (GameMonetizePlatform.IsActive)
+                UnityEngine.Application.focusChanged += SaveOnFocusLost;
+            else
+                YG2.onGetSDKData += Load;
             _wallet.OnChanged += MarkDirty;
             _shopSave.Changed += MarkDirty;
             _offlineIncomeSave.Changed += MarkDirty;
@@ -101,7 +105,7 @@ namespace Core
             _adBonusOfferSave.Changed += MarkDirty;
             _analyticsSave.Changed += MarkDirty;
 
-            if (YG2.isSDKEnabled)
+            if (GameMonetizePlatform.IsActive || YG2.isSDKEnabled)
             {
                 Load();
             }
@@ -109,6 +113,7 @@ namespace Core
 
         public void Dispose()
         {
+            UnityEngine.Application.focusChanged -= SaveOnFocusLost;
             YG2.onGetSDKData -= Load;
             _wallet.OnChanged -= MarkDirty;
             _shopSave.Changed -= MarkDirty;
@@ -157,7 +162,7 @@ namespace Core
 
         public void Load()
         {
-            GameSaveData data = YG2.saves.GameSaveData;
+            GameSaveData data = GameMonetizePlatform.IsActive ? LoadLocal() : YG2.saves.GameSaveData;
             if (data == null)
             {
                 return;
@@ -196,12 +201,13 @@ namespace Core
 
         public void Save()
         {
-            if (_isApplyingSaveData || !YG2.isSDKEnabled)
+            bool local = GameMonetizePlatform.IsActive;
+            if (_isApplyingSaveData || (!local && !YG2.isSDKEnabled))
             {
                 return;
             }
 
-            YG2.saves.GameSaveData = new GameSaveData
+            var data = new GameSaveData
             {
                 Wallet = _wallet.Get(),
                 Shop = _shopSave.Get(),
@@ -216,10 +222,51 @@ namespace Core
                 Analytics = _analyticsSave.Get()
             };
 
-            YG2.SaveProgress();
+            if (local)
+            {
+                try
+                {
+                    UnityEngine.PlayerPrefs.SetString(GameMonetizeSaveKey, UnityEngine.JsonUtility.ToJson(data));
+                    UnityEngine.PlayerPrefs.Save();
+                }
+                catch (UnityEngine.PlayerPrefsException exception)
+                {
+                    _elapsedSinceSave = 0f;
+                    UnityEngine.Debug.LogWarning(exception.Message);
+                    return;
+                }
+            }
+            else
+            {
+                YG2.saves.GameSaveData = data;
+                YG2.SaveProgress();
+            }
 
             _isDirty = false;
             _elapsedSinceSave = 0f;
+        }
+
+        private void SaveOnFocusLost(bool hasFocus)
+        {
+            if (!hasFocus && _isDirty)
+                Save();
+        }
+
+        private static GameSaveData LoadLocal()
+        {
+            string json = UnityEngine.PlayerPrefs.GetString(GameMonetizeSaveKey, string.Empty);
+            if (string.IsNullOrEmpty(json))
+                return new GameSaveData();
+
+            try
+            {
+                return UnityEngine.JsonUtility.FromJson<GameSaveData>(json) ?? new GameSaveData();
+            }
+            catch (ArgumentException exception)
+            {
+                UnityEngine.Debug.LogWarning(exception.Message);
+                return new GameSaveData();
+            }
         }
     }
 }

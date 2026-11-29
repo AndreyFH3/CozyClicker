@@ -42,6 +42,9 @@ namespace YG
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
+            if (Core.GameMonetizePlatform.IsActive)
+                return;
+
 #if UNITY_EDITOR
             // Reset static for ESC
             _SDKEnabled = false;

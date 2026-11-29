@@ -13,7 +13,7 @@ namespace Core.Ads
 
         public bool IsAvailable(string placementId)
         {
-            return YG2.isSDKEnabled && !YG2.nowAdsShow;
+            return !GameMonetizePlatform.IsActive && YG2.isSDKEnabled && !YG2.nowAdsShow;
         }
 
         public void Show(string placementId, Action onRewarded, Action<RewardedAdFailureReason> onFailed = null)

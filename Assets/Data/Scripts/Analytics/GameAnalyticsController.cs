@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AdBonusOffers;
 using CardCollections;
 using Chests;
+using Core;
 using Customization;
 using DailyLogin;
 using DailyQuests;
@@ -59,6 +60,9 @@ namespace Analytics
 
         public void Initialize()
         {
+            if (GameMonetizePlatform.IsActive)
+                return;
+
             GameStarted();
 
             _gameStartRouter.OnClickValueEvent += OnClickValue;
@@ -298,11 +302,15 @@ namespace Analytics
 
         private static void Send(string eventName)
         {
-            YG2.MetricaSend(eventName);
+            if (!GameMonetizePlatform.IsActive)
+                YG2.MetricaSend(eventName);
         }
 
         private static void Send(string eventName, params (string Key, object Value)[] parameters)
         {
+            if (GameMonetizePlatform.IsActive)
+                return;
+
             var eventData = new Dictionary<string, object>();
             foreach (var parameter in parameters)
             {

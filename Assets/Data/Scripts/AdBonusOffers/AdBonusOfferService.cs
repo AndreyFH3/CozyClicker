@@ -72,6 +72,9 @@ namespace AdBonusOffers
 
         public void Tick()
         {
+            if (GameMonetizePlatform.IsActive)
+                return;
+
             TickCooldowns();
 
             if (_isClaimInProgress)
@@ -94,7 +97,7 @@ namespace AdBonusOffers
 
         public bool TryShowNextOffer()
         {
-            if (HasActiveOffer || _isClaimInProgress)
+            if (GameMonetizePlatform.IsActive || HasActiveOffer || _isClaimInProgress)
             {
                 return false;
             }

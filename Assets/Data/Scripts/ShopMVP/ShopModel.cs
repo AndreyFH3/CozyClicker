@@ -659,6 +659,9 @@ namespace Shop
                     continue;
                 }
 
+                if (GameMonetizePlatform.IsActive && data.PurchaseKind != GameConfig.PaidShopPurchaseKind.InGameCurrency)
+                    continue;
+
                 if (_items.ContainsKey(data.Id))
                 {
                     Debug.LogWarning($"Duplicate shop item id '{data.Id}'. The first item will be used.");

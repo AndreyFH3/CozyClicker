@@ -1,3 +1,4 @@
+using Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,12 @@ namespace LeaderboardMVP
 
         private void Awake()
         {
+            if (GameMonetizePlatform.IsActive)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
             if (_button == null)
             {
                 _button = GetComponent<Button>();
@@ -34,7 +41,7 @@ namespace LeaderboardMVP
 
         public void Open()
         {
-            if (_view != null)
+            if (!GameMonetizePlatform.IsActive && _view != null)
             {
                 _view.Show();
             }

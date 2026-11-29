@@ -39,7 +39,7 @@ namespace GameLocalization
             PlayerPrefs.SetString(LanguageKey, normalizedLanguage);
             PlayerPrefs.Save();
 
-            if (!string.Equals(YG2.lang, normalizedLanguage, StringComparison.OrdinalIgnoreCase))
+            if (!Core.GameMonetizePlatform.IsActive && !string.Equals(YG2.lang, normalizedLanguage, StringComparison.OrdinalIgnoreCase))
             {
                 YG2.SwitchLanguage(normalizedLanguage);
             }
@@ -144,7 +144,7 @@ namespace GameLocalization
                 string normalizedLanguage = NormalizeLanguage(savedLanguage);
                 _config.SetCurrentLanguage(normalizedLanguage);
 
-                if (!string.Equals(YG2.lang, normalizedLanguage, StringComparison.OrdinalIgnoreCase))
+                if (!Core.GameMonetizePlatform.IsActive && !string.Equals(YG2.lang, normalizedLanguage, StringComparison.OrdinalIgnoreCase))
                 {
                     YG2.SwitchLanguage(normalizedLanguage);
                 }
@@ -152,7 +152,11 @@ namespace GameLocalization
                 return;
             }
 
-            if (!string.IsNullOrWhiteSpace(YG2.lang))
+            if (Core.GameMonetizePlatform.IsActive)
+            {
+                _config.SetCurrentLanguage(Application.systemLanguage == SystemLanguage.Russian ? "ru" : "en");
+            }
+            else if (!string.IsNullOrWhiteSpace(YG2.lang))
             {
                 _config.SetCurrentLanguage(NormalizeLanguage(YG2.lang));
             }

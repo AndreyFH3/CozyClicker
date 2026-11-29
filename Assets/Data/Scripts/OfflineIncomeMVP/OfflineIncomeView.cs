@@ -1,4 +1,5 @@
 using System;
+using Core;
 using DG.Tweening;
 using GameLocalization;
 using TMPro;
@@ -49,6 +50,10 @@ namespace OfflineIncome
         {
             Root.SetActive(true);
             SetActive(_doubleOfferRoot, true);
+            if (_claimWithAdButton != null)
+                SetActive(_claimWithAdButton.gameObject, !GameMonetizePlatform.IsActive);
+            if (_adRewardText != null && GameMonetizePlatform.IsActive)
+                SetActive(_adRewardText.gameObject, false);
             ApplyData(data);
 
             if (_isVisible)

@@ -21,7 +21,7 @@ namespace Leaderboards
         private int _submittedScore;
         private bool _isLoading;
 
-        public bool IsAuthorized => YG2.player != null && YG2.player.auth;
+        public bool IsAuthorized => !Core.GameMonetizePlatform.IsActive && YG2.player != null && YG2.player.auth;
         public bool IsLoading => _isLoading;
         public LeaderboardViewData Data => _data;
         public int SubmittedScore => _submittedScore;
@@ -38,6 +38,9 @@ namespace Leaderboards
 
         public void Initialize()
         {
+            if (Core.GameMonetizePlatform.IsActive)
+                return;
+
             YG2.onGetLeaderboard += OnGetLeaderboard;
             YG2.onGetSDKData += OnSdkDataReceived;
             _progression.LevelCompleted += OnLevelCompleted;
@@ -83,7 +86,7 @@ namespace Leaderboards
 
         public void RequestData()
         {
-            if (string.IsNullOrWhiteSpace(_config.TechnoName))
+            if (Core.GameMonetizePlatform.IsActive || string.IsNullOrWhiteSpace(_config.TechnoName))
             {
                 return;
             }
@@ -98,7 +101,7 @@ namespace Leaderboards
 
         public void RequestAuth()
         {
-            if (IsAuthorized)
+            if (Core.GameMonetizePlatform.IsActive || IsAuthorized)
             {
                 return;
             }
