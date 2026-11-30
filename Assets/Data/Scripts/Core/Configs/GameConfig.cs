@@ -106,7 +106,7 @@ namespace Core
             public int PaidMultiplier => _paidMultiplier;
             public int MinSecondsToShow => _minSecondsToShow;
             public int MaxSecondsToReward => Mathf.Max(0, _maxSecondsToReward);
-            public float BaseIncomePercent => _baseIncomePercent;
+            public float BaseIncomePercent => GameMonetizePlatform.IsActive ? GameMonetizeBalance.OfflineIncomePercent : _baseIncomePercent;
         }
 
         [System.Serializable]

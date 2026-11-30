@@ -60,6 +60,7 @@ namespace DailyQuests
             [SerializeField] private List<QuestReward> _rewards = new();
 
             public int RequiredPoints => _requiredPoints;
+            public int TargetPoints => Core.GameMonetizeBalance.GetDailyQuestTargetPoints(_requiredPoints);
             public IReadOnlyList<QuestReward> Rewards => _rewards;
         }
     }

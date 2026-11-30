@@ -154,7 +154,7 @@ namespace DailyQuests
                     {
                         RequiredPoints = data.RequiredPoints,
                         IsClaimed = isClaimed,
-                        CanClaim = _save.Points >= data.RequiredPoints && !isClaimed && !_pendingMilestoneClaims.Contains(data.RequiredPoints),
+                        CanClaim = _save.Points >= data.TargetPoints && !isClaimed && !_pendingMilestoneClaims.Contains(data.RequiredPoints),
                         Rewards = BuildRewardDisplays(data.Rewards)
                     });
                 }
@@ -206,13 +206,13 @@ namespace DailyQuests
         {
             EnsureToday();
 
-            if (_save.Points < requiredPoints || _save.IsMilestoneClaimed(requiredPoints))
+            if (_save.IsMilestoneClaimed(requiredPoints))
             {
                 return false;
             }
 
             var milestone = FindMilestone(requiredPoints);
-            if (milestone == null)
+            if (milestone == null || _save.Points < milestone.TargetPoints)
             {
                 return false;
             }
@@ -736,9 +736,9 @@ namespace DailyQuests
 
             foreach (var milestone in milestones)
             {
-                if (milestone != null && milestone.RequiredPoints > max)
+                if (milestone != null && milestone.RequiredPoints > 0 && milestone.TargetPoints > max)
                 {
-                    max = milestone.RequiredPoints;
+                    max = milestone.TargetPoints;
                 }
             }
 

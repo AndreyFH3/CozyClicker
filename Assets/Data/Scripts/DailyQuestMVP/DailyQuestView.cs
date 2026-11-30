@@ -198,7 +198,7 @@ namespace DailyQuestMVP
                     continue;
                 }
 
-                float position = Mathf.Clamp01((float)milestone.RequiredPoints / maxPoints);
+                float position = Mathf.Clamp01((float)milestone.TargetPoints / maxPoints);
                 rect.anchorMin = new Vector2(position, rect.anchorMin.y);
                 rect.anchorMax = new Vector2(position, rect.anchorMax.y);
                 rect.anchoredPosition = new Vector2(0f, rect.anchoredPosition.y);

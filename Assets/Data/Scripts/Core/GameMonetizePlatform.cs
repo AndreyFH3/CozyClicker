@@ -4,6 +4,30 @@ using UnityTime = UnityEngine.Time;
 
 namespace Core
 {
+    public static class GameMonetizeBalance
+    {
+        public const float EarlyExperienceGrowth = 1.28f;
+        public const int EarlyPrestiges = 8;
+        public const float LateExperienceGrowth = 1.12f;
+        public const int CrystalsPerPrestige = 5;
+        public const float OfflineIncomePercent = 75f;
+
+        public static int GetDailyQuestTargetPoints(int requiredPoints)
+        {
+            if (!GameMonetizePlatform.IsActive)
+                return requiredPoints;
+
+            return requiredPoints switch
+            {
+                6 => 5,
+                9 => 7,
+                12 => 8,
+                13 => 9,
+                _ => requiredPoints
+            };
+        }
+    }
+
     public sealed class GameMonetizePlatform : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR

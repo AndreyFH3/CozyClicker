@@ -30,7 +30,6 @@ namespace Core
                 tween.Kill();
             }
             tween = _catIcon.DOPunchScale(Vector3.one * .1f, 0.1f);
-            Debug.Log("Click!");
         }       
     }
 }

@@ -49,7 +49,10 @@ namespace Core
 
         private void OnStartRequested()
         {
-            _purchaseSystem.RecoverPurchases();
+            if (GameMonetizePlatform.IsActive)
+                GameMonetizePlatform.ShowInterstitial();
+            else
+                _purchaseSystem.RecoverPurchases();
         }
     }
 }

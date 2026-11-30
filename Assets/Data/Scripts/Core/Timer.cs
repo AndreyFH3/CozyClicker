@@ -1,4 +1,3 @@
-using UnityEngine;
 using Zenject;
 using Shop;
 using PlayerProgression;
@@ -7,7 +6,7 @@ using System;
 
 namespace Core
 {    
-    public class Timer : IInitializable, ITickable
+    public class Timer : ITickable
     {
         private const float IncomeInterval = 1f;
 
@@ -28,11 +27,6 @@ namespace Core
             _shopSave = shopSave;
             _playerProgression = playerProgression;
             _buffService = buffService;
-        }
-
-        public void Initialize()
-        {
-            Debug.Log("Timer Initialized!");
         }
 
         public void Tick()

@@ -63,7 +63,6 @@ namespace AdBonusOffers
         public void Initialize()
         {
             _nextOfferTimer = _config.InitialDelaySeconds;
-            Debug.Log($"Ad bonus offers initialized. Offers: {_config.Offers?.Count ?? 0}, first offer in: {_nextOfferTimer:0.#}s.");
         }
 
         public void Dispose()
@@ -115,7 +114,6 @@ namespace AdBonusOffers
             }
 
             _visibleTimer = _config.VisibleDurationSeconds;
-            Debug.Log($"Ad bonus offer shown: {_currentOffer.Id}. Visible for {_visibleTimer:0.#}s.");
             OfferShown?.Invoke(CurrentOffer);
             return true;
         }

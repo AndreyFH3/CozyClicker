@@ -24,6 +24,7 @@ namespace DailyQuests
     public class DailyQuestMilestoneViewData
     {
         public int RequiredPoints;
+        public int TargetPoints => Core.GameMonetizeBalance.GetDailyQuestTargetPoints(RequiredPoints);
         public bool IsClaimed;
         public bool CanClaim;
         public IReadOnlyList<RewardDisplay> Rewards;

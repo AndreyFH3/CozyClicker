@@ -402,6 +402,7 @@ PlayerSettings:
   openGLRequireES31AEP: 0
   openGLRequireES32: 0
   m_TemplateCustomTags:
+    GAME_MONETIZE_ID: 0atm4v2oxxtquy7c7gn2u6wahkjpngqp
     PRODUCT_DESCRIPTION: 
   mobileMTRendering:
     Android: 1
@@ -663,7 +664,7 @@ PlayerSettings:
   webGLDebugSymbols: 0
   webGLEmscriptenArgs: 
   webGLModulesDirectory: 
-  webGLTemplate: PROJECT:YandexGames
+  webGLTemplate: PROJECT:GameMonetize
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
   webGLCompressionFormat: 1
@@ -683,7 +684,25 @@ PlayerSettings:
   webGLCloseOnQuit: 0
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols:
+    Android: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    EmbeddedLinux: DOTWEEN
+    GameCoreScarlett: DOTWEEN
+    GameCoreXboxOne: DOTWEEN
+    Kepler: DOTWEEN
+    LinuxHeadlessSimulation: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    Nintendo Switch: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    Nintendo Switch 2: DOTWEEN
+    PS4: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    PS5: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    QNX: DOTWEEN
+    Standalone: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    VisionOS: DOTWEEN
+    WebGL: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    Windows Store Apps: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    XboxOne: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    iPhone: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
+    tvOS: PLUGIN_YG_2;Authorization_yg;Fullscreen_yg;InterstitialAdv_yg;Leaderboards_yg;Localization_yg;Metrica_yg;Payments_yg;Review_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;DOTWEEN
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

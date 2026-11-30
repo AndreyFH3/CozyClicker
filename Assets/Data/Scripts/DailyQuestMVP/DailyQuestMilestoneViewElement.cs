@@ -55,7 +55,7 @@ namespace DailyQuestMVP
 
             if (_pointsText != null)
             {
-                _pointsText.text = data.RequiredPoints.ToString();
+                _pointsText.text = data.TargetPoints.ToString();
             }
 
             // Hide the reward once it has been collected: the claimed marker

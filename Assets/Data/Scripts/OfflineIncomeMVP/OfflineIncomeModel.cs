@@ -119,9 +119,7 @@ namespace OfflineIncome
             long maxSeconds = Math.Max(0, _config.OfflineIncome.MaxSecondsToReward);
             long rewardedSeconds = maxSeconds > 0 ? Math.Min(elapsedSeconds, maxSeconds) : elapsedSeconds;
             double baseReward = rewardedSeconds * (double)_shopSave.AutoIncomePerSecond;
-            // Offline income is capped at a percentage of what the player would have
-            // earned online (see design: base 50%, watching an ad or spending hard
-            // currency doubles it back up via AddReward's multiplier in the presenter).
+            // The platform's base percentage also applies to the optional multiplied claims.
             float baseIncomePercent = Math.Max(0f, _config.OfflineIncome.BaseIncomePercent) / 100f;
             float offlineMultiplier = baseIncomePercent * (_collectionBonusService?.OfflineIncomeMultiplier ?? 1f);
             double reward = baseReward * Math.Max(0f, offlineMultiplier);

@@ -103,6 +103,9 @@ namespace PlayerProgression
             _wallet.ResetSoft();
             _shopSave.Value.ResetLevels();
             _wallet.AddMiddle(GetDecorReward(_save.CompletedLevels));
+            int crystalReward = GetPrestigeCrystalReward();
+            if (crystalReward > 0)
+                _wallet.AddHard(crystalReward);
             _rewardService.GiveRewards(GetLevelData(_save.CompletedLevels)?.Rewards);
             _save.SetState(completedLevels, 0);
             _shopSave.Value.Recalculate(_config);
@@ -186,9 +189,27 @@ namespace PlayerProgression
 
         private long GetLevelExperienceRequirement(int completedLevels)
         {
-            long baseExperience = Math.Max(1, _config?.PlayerProgression?.BaseExperienceToComplete ?? 1000);
-            float growth = Math.Max(1f, _config?.PlayerProgression?.ExperienceGrowth ?? 1f);
-            return (long)Math.Ceiling(baseExperience * Math.Pow(growth, completedLevels));
+            var progression = _config?.PlayerProgression;
+            long baseExperience = Math.Max(1, progression?.BaseExperienceToComplete ?? 1000);
+            double required;
+            if (GameMonetizePlatform.IsActive && progression != null)
+            {
+                int early = Math.Min(completedLevels, GameMonetizeBalance.EarlyPrestiges);
+                required = baseExperience * Math.Pow(GameMonetizeBalance.EarlyExperienceGrowth, early) *
+                           Math.Pow(GameMonetizeBalance.LateExperienceGrowth, completedLevels - early);
+            }
+            else
+            {
+                float growth = Math.Max(1f, progression?.ExperienceGrowth ?? 1f);
+                required = baseExperience * Math.Pow(growth, completedLevels);
+            }
+
+            return required >= long.MaxValue ? long.MaxValue : (long)Math.Ceiling(required);
+        }
+
+        private int GetPrestigeCrystalReward()
+        {
+            return GameMonetizePlatform.IsActive ? GameMonetizeBalance.CrystalsPerPrestige : 0;
         }
 
         private long GetDecorReward(int completedLevels)
@@ -249,6 +270,15 @@ namespace PlayerProgression
                     _config?.PlayerProgression?.MiddleRewardIcon,
                     _localization.Format("player_progression.reward.amount", middleReward),
                     _localization.Localize("player_progression.reward.middle_currency.description")));
+            }
+
+            int crystalReward = GetPrestigeCrystalReward();
+            if (crystalReward > 0)
+            {
+                entries.Add(new LevelRewardEntry(
+                    _config?.PaidPriceIcon,
+                    _localization.Format("player_progression.reward.amount", crystalReward),
+                    _localization.Localize("currency.hard")));
             }
 
             var bonuses = GetLevelData(completedLevels)?.Bonuses;
